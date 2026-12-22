@@ -7,6 +7,20 @@ A small desktop arcade launcher built with Python and Tkinter. Choose from four 
 - **Neon Pong** — play paddle tennis against the computer.
 - **Memory Match** — find all matching pairs.
 
+Want to play in a browser? Open [index.html](index.html) locally, or publish this repository with GitHub Pages to let others play online. The browser edition is a separate, self-contained version and needs no Python installation.
+
+### Publish the browser edition with GitHub Pages
+
+1. Push this repository to GitHub, including `index.html`, `arcade.css`, and `arcade.js` in the repository root.
+2. Open the repository's **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select the `main` branch and the `/ (root)` folder, then click **Save**.
+5. Once deployment finishes, open the Pages URL shown in the settings. Anyone with that link can play in a modern browser.
+
+Scores in the browser edition are stored in that player's browser and are not shared between devices.
+
+The browser games support keyboard input; Sky Hopper and Memory Match also work with pointer/touch input, Pong supports mouse/touch paddle movement, and Snake includes on-screen direction buttons for touch devices. Press **Esc** in a game to return to the arcade.
+
 ## Requirements
 
 - Python **3.9 or newer**

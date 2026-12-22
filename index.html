@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d18">
+  <meta name="description" content="Play four free mini-games in Arcade Hub, right in your browser.">
+  <title>Arcade Hub — Play in your browser</title>
+  <link rel="stylesheet" href="arcade.css">
+  <script src="arcade.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Arcade Hub home" id="home-link">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>ARCADE<span class="brand-light">HUB</span></span>
+      </a>
+      <div class="online-pill"><span class="online-dot"></span> READY TO PLAY</div>
+    </header>
+
+    <main>
+      <section class="screen home-screen" id="home-screen" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> YOUR MINI ARCADE</p>
+          <h1 id="hero-title">Pick a game.<br><span>Make a high score.</span></h1>
+          <p class="hero-description">Four little games, one big break. No downloads, no sign-ups—just press play.</p>
+        </div>
+
+        <div class="game-grid" aria-label="Choose a game">
+          <button class="game-card sky-card" data-game="sky" type="button">
+            <span class="card-topline"><span class="game-icon" aria-hidden="true">✦</span><span class="play-arrow" aria-hidden="true">↗</span></span>
+            <span class="card-title">Sky Hopper</span>
+            <span class="card-description">Keep flying. Don't hit the pipes.</span>
+            <span class="card-bottom"><span class="tag">ARCADE</span><span class="card-best" data-best="sky">BEST 0</span></span>
+          </button>
+          <button class="game-card snake-card" data-game="snake" type="button">
+            <span class="card-topline"><span class="game-icon" aria-hidden="true">◉</span><span class="play-arrow" aria-hidden="true">↗</span></span>
+            <span class="card-title">Snake</span>
+            <span class="card-description">Eat, grow, and mind your tail.</span>
+            <span class="card-bottom"><span class="tag">CLASSIC</span><span class="card-best" data-best="snake">BEST 0</span></span>
+          </button>
+          <button class="game-card pong-card" data-game="pong" type="button">
+            <span class="card-topline"><span class="game-icon" aria-hidden="true">▤</span><span class="play-arrow" aria-hidden="true">↗</span></span>
+            <span class="card-title">Neon Pong</span>
+            <span class="card-description">One paddle. One rival. First to seven.</span>
+            <span class="card-bottom"><span class="tag">VERSUS CPU</span><span class="card-best" data-best="pong">BEST 0</span></span>
+          </button>
+          <button class="game-card memory-card" data-game="memory" type="button">
+            <span class="card-topline"><span class="game-icon" aria-hidden="true">▦</span><span class="play-arrow" aria-hidden="true">↗</span></span>
+            <span class="card-title">Memory Match</span>
+            <span class="card-description">Flip the cards. Find every pair.</span>
+            <span class="card-bottom"><span class="tag">PUZZLE</span><span class="card-best">8 PAIRS</span></span>
+          </button>
+        </div>
+
+        <footer class="home-footer"><span>MADE FOR THE MOMENTS BETWEEN</span><span>← → &nbsp; OR &nbsp; WASD &nbsp; TO MOVE</span></footer>
+      </section>
+
+      <section class="screen play-screen" id="play-screen" aria-label="Game" hidden>
+        <div class="play-toolbar">
+          <button class="back-button" id="back-button" type="button"><span aria-hidden="true">←</span> ARCADE</button>
+          <div class="playing-label"><span class="playing-dot"></span><span id="playing-title">GAME</span></div>
+          <div class="toolbar-spacer"></div>
+          <button class="icon-button" id="restart-button" type="button" aria-label="Restart game" title="Restart game (R)">↻</button>
+        </div>
+        <div class="stage-wrap">
+          <canvas id="game-canvas" width="800" height="600" tabindex="0" aria-label="Game area. Use the keyboard or pointer controls shown below."></canvas>
+        </div>
+        <div class="play-hints" id="play-hints"></div>
+        <div class="touch-pad" id="snake-touch-controls" aria-label="Snake direction controls" hidden>
+          <button type="button" data-direction="up" aria-label="Move up">▲</button>
+          <button type="button" data-direction="left" aria-label="Move left">◀</button>
+          <button type="button" data-direction="down" aria-label="Move down">▼</button>
+          <button type="button" data-direction="right" aria-label="Move right">▶</button>
+        </div>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>

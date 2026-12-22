@@ -1,0 +1,17 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local game scores
+snake_save.json
+sky_hopper_save.json
+
+# Editor and operating-system files
+.vscode/
+.DS_Store
+Thumbs.db

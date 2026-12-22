@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  --ink: #f5f4f0;
+  --muted: #9699aa;
+  --panel: #121624;
+  --line: rgba(255, 255, 255, .09);
+  --lime: #c7f36b;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  background: #0a0d18;
+  color: var(--ink);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(69, 70, 111, .2), transparent 55%),
+    #0a0d18;
+}
+button { font: inherit; }
+.site-shell { width: min(1060px, calc(100% - 48px)); margin: 0 auto; }
+.topbar {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.brand { color: var(--ink); display: flex; gap: 11px; align-items: center; text-decoration: none; font-size: 13px; font-weight: 800; letter-spacing: .13em; }
+.brand-mark { display: grid; place-items: center; width: 31px; height: 31px; color: #10141c; background: var(--lime); border-radius: 9px; font-size: 17px; font-weight: 800; letter-spacing: 0; transform: rotate(-5deg); }
+.brand-light { color: #9b9ead; font-weight: 500; }
+.online-pill, .eyebrow, .home-footer, .tag, .card-best, .playing-label, .back-button, .play-hints, .overlay-kicker {
+  font-family: 'DM Mono', 'SFMono-Regular', Consolas, monospace;
+  letter-spacing: .08em;
+}
+.online-pill { color: #aeb0bd; font-size: 10px; display: flex; align-items: center; gap: 8px; }
+.online-dot, .playing-dot { display: inline-block; width: 7px; height: 7px; background: var(--lime); border-radius: 50%; box-shadow: 0 0 11px rgba(199, 243, 107, .65); }
+.home-screen { padding: 53px 0 20px; }
+.hero-copy { text-align: center; max-width: 630px; margin: 0 auto 39px; }
+.eyebrow { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 0 0 19px; color: var(--lime); font-size: 10px; font-weight: 500; }
+.eyebrow span { width: 5px; height: 5px; border-radius: 50%; background: var(--lime); }
+h1 { margin: 0; font-size: clamp(39px, 6vw, 61px); line-height: 1.06; letter-spacing: -.065em; font-weight: 800; }
+h1 span { color: #aeb2c2; }
+.hero-description { margin: 17px auto 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; max-width: 810px; margin: 0 auto; }
+.game-card {
+  min-height: 198px;
+  padding: 18px 20px 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+  background: linear-gradient(145deg, rgba(255,255,255,.035), transparent 66%), #111522;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color .18s ease, transform .18s ease, background .18s ease;
+}
+.game-card::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; opacity: .65; background: var(--accent); transform: scaleX(.12); transform-origin: left; transition: transform .22s ease; }
+.game-card:hover { border-color: color-mix(in srgb, var(--accent) 54%, transparent); transform: translateY(-3px); background-color: #151a2a; }
+.game-card:hover::after { transform: scaleX(1); }
+.game-card:focus-visible, .back-button:focus-visible, .icon-button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.sky-card { --accent: #83d9f3; }
+.snake-card { --accent: #b9ed72; }
+.pong-card { --accent: #fbaf73; }
+.memory-card { --accent: #c6a3ff; }
+.card-topline { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.game-icon { display: grid; place-items: center; width: 37px; height: 37px; border: 1px solid color-mix(in srgb, var(--accent) 31%, transparent); border-radius: 11px; background: color-mix(in srgb, var(--accent) 11%, transparent); color: var(--accent); font-size: 20px; }
+.play-arrow { color: #85899b; font-size: 17px; transition: color .18s, transform .18s; }
+.game-card:hover .play-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.card-title { font-size: 20px; font-weight: 800; letter-spacing: -.035em; }
+.card-description { color: #9699aa; font-size: 12px; margin-top: 5px; }
+.card-bottom { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: auto; padding-top: 17px; }
+.tag { border: 1px solid var(--line); border-radius: 5px; padding: 5px 7px; color: #b0b2bf; font-size: 8px; }
+.card-best { color: #85899b; font-size: 9px; }
+.home-footer { display: flex; justify-content: space-between; max-width: 810px; margin: 37px auto 0; color: #676b7b; font-size: 9px; }
+.play-screen { padding: 27px 0 30px; }
+.play-toolbar { display: flex; align-items: center; min-height: 40px; margin-bottom: 15px; }
+.back-button, .icon-button { border: 1px solid var(--line); background: #111522; color: #c6c8d2; cursor: pointer; transition: .18s ease; }
+.back-button { border-radius: 7px; padding: 9px 12px; font-size: 10px; }
+.back-button span { color: var(--lime); font-family: sans-serif; margin-right: 6px; font-size: 14px; }
+.back-button:hover, .icon-button:hover { border-color: rgba(199,243,107,.5); color: var(--lime); }
+.playing-label { display: flex; align-items: center; gap: 9px; margin-left: 18px; color: #c4c6d0; font-size: 10px; }
+.playing-dot { width: 6px; height: 6px; }
+.toolbar-spacer { flex: 1; }
+.icon-button { display: grid; place-items: center; width: 37px; height: 37px; border-radius: 9px; font-size: 22px; }
+.stage-wrap { padding: 9px; border: 1px solid var(--line); border-radius: 13px; background: #101320; box-shadow: 0 22px 70px rgba(0,0,0,.22); }
+canvas { display: block; width: 100%; height: auto; max-height: min(72vh, 720px); margin: 0 auto; border-radius: 7px; background: #0e1422; outline: none; touch-action: none; }
+.play-hints { min-height: 38px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 7px; color: #777b8c; font-size: 9px; text-align: center; }
+.key-hint { color: #a7a9b5; border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; }
+.touch-pad:not([hidden]) { display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 38px); justify-content: center; gap: 5px; margin: 0 auto 18px; }
+.touch-pad button { border: 1px solid rgba(185, 237, 114, .22); border-radius: 8px; color: #c9f482; background: #151c1d; font-size: 14px; cursor: pointer; touch-action: manipulation; }
+.touch-pad button:active { background: #273423; }
+.touch-pad button:nth-child(1) { grid-column: 2; grid-row: 1; }
+.touch-pad button:nth-child(2) { grid-column: 1; grid-row: 2; }
+.touch-pad button:nth-child(3) { grid-column: 2; grid-row: 2; }
+.touch-pad button:nth-child(4) { grid-column: 3; grid-row: 2; }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 4; transform: translate(-50%, 15px); padding: 10px 15px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: #191e2c; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+[hidden] { display: none !important; }
+
+@media (max-width: 600px) {
+  .site-shell { width: min(100% - 30px, 480px); }
+  .topbar { height: 68px; }
+  .home-screen { padding-top: 39px; }
+  .hero-copy { margin-bottom: 28px; }
+  .hero-description { max-width: 330px; font-size: 13px; }
+  .game-grid { gap: 10px; }
+  .game-card { min-height: 175px; padding: 14px 13px 13px; }
+  .card-topline { margin-bottom: 14px; }
+  .game-icon { width: 32px; height: 32px; }
+  .card-title { font-size: 17px; }
+  .card-description { min-height: 32px; line-height: 1.45; font-size: 10px; }
+  .tag { font-size: 7px; padding: 4px 5px; }
+  .card-best { font-size: 8px; }
+  .home-footer { gap: 10px; font-size: 7px; margin-top: 26px; }
+  .play-screen { padding-top: 17px; }
+  .stage-wrap { padding: 5px; }
+  canvas { max-height: 75vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
